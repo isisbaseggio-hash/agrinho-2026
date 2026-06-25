@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrinho 2026 | Agro Forte e Sustentável</title>
+    <style>
+        /* Configurações Gerais e Cores */
+        :root {
+            --roxo-neon: #8a2be2;
+            --roxo-escuro: #1a0933;
+            --verde-neon: #39ff14;
+            --verde-escuro: #0b2405;
+            --branco: #ffffff;
+            --glow-roxo: 0 0 15px #8a2be2, 0 0 30px #8a2be2;
+            --glow-verde: 0 0 15px #39ff14, 0 0 30px #39ff14;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--roxo-escuro);
+            color: var(--branco);
+            overflow-x: hidden;
+        }
+
+        /* Cabeçalho / Navbar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: rgba(11, 36, 5, 0.8);
+            border-bottom: 2px solid var(--verde-neon);
+            box-shadow: var(--glow-verde);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--verde-neon);
+            text-shadow: var(--glow-verde);
+        }
+
+        .logo span {
+            color: var(--roxo-neon);
+            text-shadow: var(--glow-roxo);
+        }
+
+        /* Banner Principal */
+        .hero {
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(26,9,51,0.9) 30%, rgba(11,36,5,0.9) 100%), 
+                        url('https://images.unsplash.com/photo-1530595467537-0b5996c41f2d?auto=format&fit=crop&w=1200&q=80') center/cover;
+            border-bottom: 3px solid var(--roxo-neon);
+            box-shadow: var(--glow-roxo);
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            color: var(--branco);
+            text-shadow: var(--glow-roxo);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--verde-neon);
+            text-shadow: var(--glow-verde);
+            font-weight: 500;
+        }
+
+        /* Conteúdo / Imagens */
+        .conteudo {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .grid-imagens {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--roxo-neon);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--glow-roxo);
+            border-color: var(--verde-neon);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-info {
+            padding: 20px;
+        }
+
+        .card-info h3 {
+            color: var(--verde-neon);
+            margin-bottom: 10px;
+        }
+
+        /* Seção do Quiz (Perguntas) */
+        .quiz-section {
+            background: rgba(11, 36, 5, 0.5);
+            border: 2px solid var(--verde-neon);
+            box-shadow: var(--glow-verde);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 60px;
+        }
+
+        .quiz-section h2 {
+            text-align: center;
+            color: var(--roxo-neon);
+            text-shadow: var(--glow-roxo);
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        .pergunta {
+            margin-bottom: 25px;
+            background: rgba(26, 9, 51, 0.6);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid var(--roxo-neon);
+        }
+
+        .pergunta p {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .opcoes label {
+            display: block;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px 15px;
+            margin: 8px 0;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .opcoes label:hover {
+            background: rgba(138, 43, 226, 0.2);
+            border-color: var(--roxo-neon);
+        }
+
+        .opcoes input {
+            margin-right: 10px;
+            accent-color: var(--verde-neon);
+        }
+
+        /* Botão Brilhante */
+        .btn-enviar {
+            display: block;
+            width: 200px;
+            margin: 30px auto 0;
+            padding: 15px;
+            background: transparent;
+            color: var(--verde-neon);
+            border: 2px solid var(--verde-neon);
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-shadow: var(--glow-verde);
+            box-shadow: inset 0 0 10px rgba(57, 255, 20, 0.2);
+        }
+
+        .btn-enviar:hover {
+            background: var(--verde-neon);
+            color: var(--roxo-escuro);
+            box-shadow: var(--glow-verde);
+            text-shadow: none;
+        }
+
+        /* Rodapé */
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+            background: #05020a;
+            border-top: 1px solid var(--roxo-neon);
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">AGRINHO <span>2026</span></div>
+    </header>
+
+    <section class="hero">
+        <h1>Agro Forte e Sustentável</h1>
+        <p>Inovação, tecnologia e respeito à natureza no campo</p>
+    </section>
+
+    <main class="conteudo">
+        
+        <div class="grid-imagens">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad451?auto=format&fit=crop&w=500&q=80" alt="Tecnologia no campo">
+                <div class="card-info">
+                    <h3>Tecnologia Verde</h3>
+                    <p>O uso de drones e IA otimizando as plantações e evitando o desperdício de recursos ambientais.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=500&q=80" alt="Energia Renovável">
+                <div class="card-info">
+                    <h3>Energia Limpa</h3>
+                    <p>Fazendas autossuficientes utilizando energia solar e biomassa para mover a produção forte.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1516253593875-bd7ba052fbc5?auto=format&fit=crop&w=500&q=80" alt="Preservação">
+                <div class="card-info">
+                    <h3>Solo Vivo</h3>
+                    <p>Práticas de rotação de culturas que mantêm a terra produtiva para as próximas gerações.</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="quiz-section">
+            <h2>Desafio Agrinho 2026</h2>
+            <form id="quizForm">
+                
+                <div class="pergunta">
+                    <p>1. O que caracteriza o conceito de "Agro Forte e Sustentável"?</p>
+                    <div class="opcoes">
+                        <label><input type="radio" name="p1" value="A"> A) Produzir em alta escala sem se preocupar com o amanhã.</label>
+                        <label><input type="radio" name="p1" value="B"> B) Unir alta produtividade agrícola com a preservação dos recursos naturais e uso de tecnologia limpa.</label>
+                        <label><input type="radio" name="p1" value="C"> C) Abandonar as tecnologias modernas e usar apenas ferramentas antigas.</label>
+                    </div>
+                </div>
+
+                <div class="pergunta">
+                    <p>2. Qual tecnologia ajuda diretamente na economia de água e sustentabilidade no campo?</p>
+                    <div class="opcoes">
+                        <label><input type="radio" name="p2" value="A"> A) Sistemas de irrigação inteligente controlados por sensores e IA.</label>
+                        <label><input type="radio" name="p2" value="B"> B) Tratores movidos a combustíveis altamente poluentes.</label>
+                        <label><input type="radio" name="p2" value="C"> C) Desmatamento para abertura de canais abertos de água.</label>
+                    </div>
+                </div>
+
+                <div class="pergunta">
+                    <p>3. Como o jovem estudante pode contribuir para o Agrinho 2026?</p>
+                    <div class="opcoes">
+                        <label><input type="radio" name="p3" value="A"> A) Apenas observando as mudanças sem propor soluções.</label>
+                        <label><input type="radio" name="p3" value="B"> B) Compartilhando notícias falsas sobre o meio ambiente.</label>
+                        <label><input type="radio" name="p3" value="C"> C) Desenvolvendo ideias e projetos inovadores que protejam a biodiversidade e fortaleçam a comunidade rural.</label>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-enviar" onclick="verificarRespostas()">Enviar Respostas</button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Agrinho - Agro Forte e Sustentável. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        function verificarRespostas() {
+            const r1 = document.querySelector('input[name="p1"]:checked');
+            const r2 = document.querySelector('input[name="p2"]:checked');
+            const r3 = document.querySelector('input[name="p3"]:checked');
+
+            if(!r1 || !r2 || !r3) {
+                alert("Por favor, responda todas as perguntas antes de enviar!");
+                return;
+            }
+
+            if(r1.value === "B" && r2.value === "A" && r3.value === "C") {
+                alert("Parabéns! Você acertou todas as questões sobre o Agro Forte e Sustentável! 🌱💜");
+            } else {
+                alert("Quase lá! Revise suas respostas e tente encontrar as alternativas mais sustentáveis.");
+            }
+        }
+    </script>
+</body>
+</html>
